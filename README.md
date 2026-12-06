@@ -31,10 +31,23 @@ Then install Jam's `openaeo` skill by following its repo instructions: <https://
 
 ## Kick it off overnight
 
-Pick one — both resume cleanly from `aeo/run-state.json` if the night gets interrupted:
+`auto-openaeo` is built for **`/goal`** worker-evaluator loops (native in **Claude Code** and **Antigravity**, and available in **OpenCode** via `opencode-goal-plugin` or `opencode --auto`). Both resume cleanly from `aeo/run-state.json` if the night gets interrupted.
 
-- **opencode:** run `opencode --auto` (verified flag: auto-approves permissions that are not explicitly denied), then prompt: "Run an overnight AEO audit of yourdomain.com with auto-openaeo." (Replace `yourdomain.com` with the domain you are auditing.) Approve the prompt list it shows you, leave the browser signed in and the machine on.
-- **Antigravity:** paste `/goal Run an overnight AEO audit of yourdomain.com with auto-openaeo. Preflight the prompt list for my approval, then work the three tiers unattended and leave aeo/morning-brief.md plus the review branch for me.`
+1. **Claude Code (`/goal`, primary):** start with your browser signed in, keep the machine awake, and run in auto-approve mode so 3am permission prompts don't stall the loop:
+
+   ```bash
+   # macOS (keep machine awake) — Linux: systemd-inhibit --what=idle:sleep claude
+   caffeinate -i claude
+   ```
+
+   Then paste:
+
+   ```text
+   /goal Run an overnight AEO audit of yourdomain.com with auto-openaeo. Preflight the prompt list for my approval first, then work the three tiers unattended. Done when: aeo/run-state.json has all 6 tiers done (or explicitly marked blocked), aeo/report.md and aeo/morning-brief.md exist, and typecheck + tests + build exit 0 on branch aeo/auto-<YYYY-MM-DD>.
+   ```
+
+2. **OpenCode (`opencode --auto` / `/goal`):** run `opencode --auto` (with `opencode-goal-plugin` if using `/goal`), then paste the same `/goal` contract above (replace `yourdomain.com` with the domain you are auditing).
+3. **Antigravity (`/goal`):** paste the exact same `/goal` contract in chat.
 
 The prompt-list approval is the one daylight step that matters — a wrong prompt set wastes the night. In the morning, read `aeo/morning-brief.md`, review the `aeo/auto-<date>` branch diff, and fill any `blocked` gaps by hand.
 

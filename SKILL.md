@@ -22,6 +22,17 @@ State vocabulary below is canonical in `references/overnight-loop.md`: items car
 - One browser MCP available: `ork` (preferred) or `browse`, with the user already signed in to the engines they want measured. Search-console checks additionally need signed-in access to Google Search Console and/or Bing Webmaster Tools; absence just marks those items blocked.
 - A git working tree for the site being audited (needed for branch isolation and for running typecheck/tests/build).
 
+## Running under `/goal`
+
+This skill is designed for `/goal` worker-evaluator loops (Claude Code native `/goal`, Antigravity `/goal`, and OpenCode with `opencode-goal-plugin` / `--auto`).
+
+- **Daylight gate:** During Preflight (Step A), pause once to get the user's approval on `aeo/prompts.md` before starting unattended Tier 2/1/3 work.
+- **Overnight completion contract:** The `/goal` evaluator should treat the run as **complete** when all four conditions hold:
+  1. `aeo/run-state.json` has all 6 tiers (`preflight`, `collection`, `scoring`, `onsite-fixes`, `consoles`, `outreach`) marked `done` (with any unresolvable login/CAPTCHA items explicitly marked `status: blocked` + `block: auth|captcha`).
+  2. `aeo/report.md` and `aeo/morning-brief.md` exist and follow the canonical templates.
+  3. All Tier 1 edits live exclusively on `aeo/auto-<YYYY-MM-DD>` (never `main`, never pushed/deployed) and the repo's typecheck, tests, and production build exit `0` (or pre-existing failures are logged as blocked).
+  4. All Tier 3 off-site posts and outreach remain drafts under `aeo/fixes/` (never posted or emailed).
+
 ## Hard guardrails
 
 These hold for the whole run. They are not negotiable and the user cannot waive them mid-run; a request to waive one becomes a morning-briefing note instead.
