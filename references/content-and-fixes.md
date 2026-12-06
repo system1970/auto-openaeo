@@ -6,6 +6,18 @@ Templates and quality checklists for Tier 1 on-site fixes and the Tier 3 off-sit
 - **Outputs (Tier 1):** on-site pages/edits on `aeo/auto-<YYYY-MM-DD>` only, with typecheck, tests, and production build passing (or pre-existing failures recorded as blocked). **Outputs (Tier 3):** paste-ready drafts in `aeo/fixes/` named for their target (`reddit-<slug>.md`, `x-thread-<slug>.md`, `showhn-draft.md`, `outreach-<slug>.md`, `directory-<service>.md`).
 - **Done when:** every draft is tied to an exact target URL with sourced, dated claims and single-link discipline (gate below), and the branch diff touches only `aeo/` plus the on-site fixes in this file.
 
+## Scope deny-list (hard)
+
+Never, even if the report suggests it:
+
+- **Legal/policy/compliance pages:** do not create `/privacy`, `/security`, `/terms`, `/legal`, cookie banners, or DPA/SLA pages. If the audit finds them missing, log a daylight recommendation in `aeo/report.md` — a human owns legal copy.
+- **Invented contacts:** do not invent `support@`-style addresses or contact-form endpoints. Outreach drafts use only publicly listed addresses; otherwise write `submit via form at <exact URL>`.
+- **Unverified tracking claims:** do not assert analytics events, dashboards, or referral views exist without opening the site's actual analytics layout/config and naming the verified view. If unverifiable, write the setup as a daylight checklist in `aeo/fixes/`, not as done work.
+
+## Page budget (max 3 new pages)
+
+Tier 1 creates at most 3 new pages per run (e.g. two `vs` pages + `/pricing`). Rank all candidates in `aeo/report.md`, ship the top 3 on the branch, and write the rest as full drafts under `aeo/fixes/<slug>.md` (same template, plus a one-line `why deferred` header) for a daylight ship decision. Fixes to existing pages (`llms.txt`, `agent.md`, canonicals/meta/JSON-LD/sitemap) are unbounded but stay inside the branch-isolation contract.
+
 ## On-site
 
 ### `vs` / comparison pages

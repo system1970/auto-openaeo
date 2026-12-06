@@ -65,6 +65,16 @@ Check all three before starting; the agent's preflight step verifies them again 
 - **No auto-publish.** No push, merge, deploy, public post, or sent email. Tier 3 output is drafts until a human acts.
 - **No CAPTCHA bypass, no credential storage.** Challenge pages and bot gates pause that engine or console (`blocked:captcha`) for human handoff. Logins are never entered and secrets never written to files.
 - **No invented numbers.** Every figure in the report traces to an answer file or a check that ran; every competitor claim carries a source URL and a checked date.
+- **Scope deny-list.** No `/privacy`, `/security`, `/terms`, `/legal` pages; no invented emails or contact endpoints; no tracking/analytics claims without verifying the actual site config. Full rules live in `references/content-and-fixes.md`.
+- **Page budget.** Tier 1 ships at most 3 new pages per run; extra ideas ship as drafts in `aeo/fixes/`.
+
+## Draft-only mode
+
+For unfamiliar repos or strict change control, order a draft-only run: all output lands under `aeo/` (`aeo/fixes/` proposals, zero site file edits; Tier 1 becomes drafts). State it up front in the `/goal` prompt ("run in draft-only mode"). The full mode contract lives in `SKILL.md` Guardrails.
+
+## Bounded runs
+
+Every `/goal` run needs a finite stop bound — a step count or wall-clock time (e.g. "stop by 06:00 UTC and write the brief from current state"). Unbounded overnight loops are banned: without a stop condition the agent retries blocked engines forever and creeps past its page budget.
 
 ## References
 

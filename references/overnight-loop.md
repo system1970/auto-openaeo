@@ -75,7 +75,7 @@ One file owns the run. Every invocation reads it first: if items remain `pending
 
 1. The run starts from a clean tree: `git status --porcelain` must be empty before creating `aeo/auto-<YYYY-MM-DD>`. If it is not, stop and ask.
 2. All commits go to the review branch. `main` (or the repo's default branch) is never touched, never merged into, never pushed.
-3. Scope of the diff: `aeo/` (inputs, answers, results, report, brief, drafts) plus safe on-site fixes (comparison pages, `/pricing` corrections, `llms.txt`, `agent.md` one-pagers, canonicals/meta). Anything outside that scope needs a daylight user order.
+3. Scope of the diff: `aeo/` (inputs, answers, results, report, brief, drafts) plus safe on-site fixes (comparison pages, `/pricing` corrections, `llms.txt`, `agent.md` one-pagers, canonicals/meta — at most 3 new pages per run, overflow as `aeo/fixes/` drafts). In draft-only mode (`"mode": "draft-only"` in `aeo/run-state.json`) the diff is `aeo/` only with zero site file edits. Anything outside that scope needs a daylight user order.
 4. No remote operations, period: no push, no pull-request creation, no merges, no deploys, no tags. The branch is presented, not shipped.
 
 ## `aeo/morning-brief.md` template
